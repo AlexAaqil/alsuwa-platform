@@ -1,0 +1,79 @@
+.form {
+    @apply px-6 pb-6 rounded-xl border border-border;
+
+    .form_header {
+        @apply mb-4 py-4 border-b border-border flex items-center gap-2;
+
+        a {
+            @apply font-bold;
+
+            svg {
+                @apply w-5 h-5;
+            }
+        }
+
+        h2 {
+            @apply font-medium;
+        }
+    }
+
+    form {
+        .form-section {
+            @apply border rounded-lg p-6 mb-6;
+
+            .section-title {
+                @apply font-medium text-lg mb-2;
+            }
+        }
+
+        .submit-buttons {
+            @apply flex justify-start space-x-3 pt-4;
+        }
+
+        .inputs-group-wrapper,
+        .inputs-group-wrapper-3 {
+            @apply md:grid md:gap-6 md:items-start;
+        }
+
+        .inputs-group-wrapper {
+            @apply md:grid-cols-2;
+        }
+
+        .inputs-group-wrapper-3 {
+            @apply md:grid-cols-3;
+        }
+    }
+}
+
+form,
+.form {
+    label {
+        @apply my-2;
+    }
+
+    label.required {
+        @apply after:content-['*'] after:ml-[0.2px] after:text-red-500 after:font-bold;
+    }
+
+    input,
+    textarea,
+    select {
+        @apply w-full border border-gray-400 rounded-sm py-1 px-2;
+
+        &:disabled {
+            @apply bg-gray-100 cursor-not-allowed opacity-60;
+        }
+
+        &:focus {
+            @apply outline-none ring-2 ring-foreground opacity-80;
+        }
+    }
+
+    input[type="checkbox"] {
+        @apply w-auto;
+    }
+
+    .inputs-group {
+        @apply mb-4;
+    }
+}

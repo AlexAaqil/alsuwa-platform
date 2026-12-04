@@ -1,0 +1,7 @@
+@import './tables';
+@import './forms';
+
+a,
+button {
+    @apply cursor-pointer;
+}

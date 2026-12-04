@@ -19,6 +19,7 @@ trait ProfileValidationRules
         return [
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
+            'phone' => $this->phoneRules(),
         ];
     }
 
@@ -47,6 +48,35 @@ trait ProfileValidationRules
             $userId === null
                 ? Rule::unique(User::class)
                 : Rule::unique(User::class)->ignore($userId),
+        ];
+    }
+
+    protected function phoneRules(): array
+    {
+        return ['nullable', 'string', 'phone:INTERNATIONAL'];
+    }
+
+    /**
+     * Messages for the profile validation rules.
+     *
+     * @return array<string, string>
+     */
+    protected function profileMessages(): array
+    {
+        return [
+            'phone.phone' => 'The :attribute must be a valid international phone number, including the country code (e.g. +254 746 055 487).',
+        ];
+    }
+
+    /**
+     * Attribute labels for the profile validation rules.
+     *
+     * @return array<string, string>
+     */
+    protected function profileAttributes(): array
+    {
+        return [
+            'phone' => 'phone number',
         ];
     }
 }

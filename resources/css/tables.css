@@ -1,0 +1,29 @@
+.table__wrapper {
+    thead {
+        tr {
+            .actions {
+                @apply text-center;
+            }
+        }
+    }
+    tbody {
+        tr {
+            .actions {
+                @apply text-center;
+
+                .actions-wrapper,
+                .actions-buttons {
+                    @apply flex items-center justify-center gap-2;
+
+                    .edit {
+                        @apply text-blue-600 hover:underline dark:text-blue-400;
+                    }
+
+                    .delete {
+                        @apply text-red-600 dark:text-red-400;
+                    }
+                }
+            }
+        }
+    }
+}
