@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid, Menu, Search, Users, Sun, Moon } from '@lucide/vue';
+import { BookOpen, Folder, LayoutGrid, Menu, Search, Users, Sun, Moon, Barcode } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
@@ -37,6 +37,7 @@ import { getInitials } from '@/composables/useInitials';
 import { toUrl } from '@/lib/utils';
 import { dashboard } from '@/routes';
 import userRoutes from '@/routes/users';
+import catalogueRoutes from '@/routes/catalogue';
 import type { BreadcrumbItem, NavItem } from '@/types';
 import { useAppearance } from '@/composables/useAppearance';
 
@@ -68,6 +69,11 @@ const mainNavItems: NavItem[] = [
         href: userRoutes.index(),
         icon: Users,
     },
+    {
+        title: 'Catalogue',
+        href: catalogueRoutes.index(),
+        icon: Barcode,
+    }
 ];
 
 const rightNavItems: NavItem[] = [

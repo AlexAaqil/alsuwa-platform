@@ -21,7 +21,7 @@ const props = defineProps<{
 </script>
 
 <template>
-    <div v-if="meta?.last_page > 1" class="pagination-container mt-8 flex justify-center gap-1">
+    <div v-if="meta?.last_page > 1" class="pagination-container flex justify-center gap-1">
         <div class="pagination-wrapper flex items-center gap-2">
             <Link
                 v-for="link in meta.links"

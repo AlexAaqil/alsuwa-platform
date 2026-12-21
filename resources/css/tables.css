@@ -1,4 +1,6 @@
 .table__wrapper {
+    @apply overflow-x-auto;
+
     thead {
         tr {
             .actions {
@@ -8,6 +10,10 @@
     }
     tbody {
         tr {
+            &:last-of-type {
+                @apply border-b border-border;
+            }
+
             .actions {
                 @apply text-center;
 
@@ -22,8 +28,24 @@
                     .delete {
                         @apply text-red-600 dark:text-red-400;
                     }
+
+                    svg {
+                        @apply w-5 h-5;
+                    }
                 }
             }
+        }
+    }
+}
+
+.table__summary {
+    @apply flex justify-between items-center;
+
+    .results-summary {
+        @apply text-gray-600 dark:text-gray-400;
+
+        .filtered-results {
+            @apply text-blue-600 dark:text-blue-400;
         }
     }
 }

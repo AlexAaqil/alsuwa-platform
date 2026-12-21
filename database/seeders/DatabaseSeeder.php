@@ -24,6 +24,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             \Modules\User\Database\Seeders\RoleAndPermissionSeeder::class,
             \Modules\User\Database\Seeders\UserSeeder::class,
+            
+            \Modules\Catalogue\Database\Seeders\CatalogueSeeder::class,
         ]);
     }
 }

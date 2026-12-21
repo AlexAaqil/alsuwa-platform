@@ -132,7 +132,7 @@ const statusBadgeClass: Record<string, string> = {
                     <TableCell v-if="can('users.update') || can('users.delete')" class="actions">
                         <div class="actions-wrapper">
                             <Link v-if="can('users.update')" :href="userRoutes.edit(user.uuid).url" class="action edit">
-                                <Pencil class="w-5 h-5" />
+                                <Pencil />
                             </Link>
                             <span v-if="can('users.update') && can('users.delete')" class="divider">|</span>
                             <DeleteConfirmationDialog
@@ -144,7 +144,7 @@ const statusBadgeClass: Record<string, string> = {
                             >
                                 <template #trigger>
                                     <button class="action delete">
-                                        <Trash class="w-5 h-5" />
+                                        <Trash />
                                     </button>
                                 </template>
                             </DeleteConfirmationDialog>
