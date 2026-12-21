@@ -22,6 +22,9 @@ class RoleAndPermissionSeeder extends Seeder
             'users.delete',
             'users.deactivate',
             'users.assign_roles',
+
+            'roles.view',
+            'permissions.view',
         ];
 
         foreach ($permissions as $permission) {

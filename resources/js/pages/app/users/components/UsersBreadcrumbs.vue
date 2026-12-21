@@ -32,7 +32,7 @@ const allLinks = [
         name: 'Permissions',
         href: permissionRoutes.index().url,
         key: 'permissions',
-        permission: null
+        permission: null,
     },
 ] as const;
 
