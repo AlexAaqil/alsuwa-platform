@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Modules\CRM\Http\Controllers\CompanyController;
 use Modules\CRM\Http\Controllers\ContactController;
+use Modules\CRM\Http\Controllers\LeadController;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('crm')
@@ -33,6 +34,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
                     Route::get('/{contact:uuid}/edit', 'edit')->name('edit');
                     Route::put('/{contact:uuid}', 'update')->name('update');
                     Route::delete('/{contact:uuid}', 'destroy')->name('destroy');
+                });
+            
+            Route::prefix('leads')
+                ->name('leads.')
+                ->controller(LeadController::class)
+                ->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::get('/create', 'create')->name('create');
+                    Route::post('/', 'store')->name('store');
+                    Route::get('/{lead:uuid}', 'show')->name('show');
+                    Route::get('/{lead:uuid}/edit', 'edit')->name('edit');
+                    Route::put('/{lead:uuid}', 'update')->name('update');
+                    Route::delete('/{lead:uuid}', 'destroy')->name('destroy');
+                    Route::patch('/{lead:uuid}/stage', 'updateStage')->name('update-stage');
+                    Route::post('/{lead:uuid}/win', 'win')->name('win');
+                    Route::post('/{lead:uuid}/lose', 'lose')->name('lose');
+                    Route::post('/{lead:uuid}/reopen', 'reopen')->name('reopen');
                 });
         });
 });
