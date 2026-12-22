@@ -26,6 +26,8 @@ class DatabaseSeeder extends Seeder
             \Modules\User\Database\Seeders\UserSeeder::class,
             
             \Modules\Catalogue\Database\Seeders\CatalogueSeeder::class,
+
+            \Modules\CRM\Database\Seeders\CrmSeeder::class,
         ]);
     }
 }
