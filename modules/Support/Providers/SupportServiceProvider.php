@@ -12,6 +12,7 @@ class SupportServiceProvider extends ServiceProvider
         $this->app->register(\Modules\User\Providers\UserServiceProvider::class);
         $this->app->register(\Modules\Catalogue\Providers\CatalogueServiceProvider::class);
         $this->app->register(\Modules\CRM\Providers\CrmServiceProvider::class);
+        $this->app->register(\Modules\Project\Providers\ProjectServiceProvider::class);
         // $this->app->register(\Modules\Payment\Providers\PaymentServiceProvider::class);
     }
 
