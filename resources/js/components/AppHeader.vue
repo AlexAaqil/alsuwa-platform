@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link, usePage } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid, Menu, Search, Users, Sun, Moon, Barcode, Building2, UserRound, Target, FolderKanban } from '@lucide/vue';
+import { BookOpen, Folder, LayoutGrid, Menu, Search, Users, Sun, Moon, Barcode, Building2, UserRound, Target, FolderKanban, Receipt, PackageCheck, Settings as SettingsIcon, FileText } from '@lucide/vue';
 import { computed } from 'vue';
 import AppLogo from '@/components/AppLogo.vue';
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
@@ -39,9 +39,10 @@ import { dashboard } from '@/routes';
 import userRoutes from '@/routes/users';
 import catalogueRoutes from '@/routes/catalogue';
 import companyRoutes from '@/routes/crm/companies';
-import contactRoutes from '@/routes/crm/contacts';
-import leadRoutes from '@/routes/crm/leads';
 import projectRoutes from '@/routes/projects';
+import quotationRoutes from '@/routes/sales/quotations';
+import settingsRoutes from '@/routes/settings';
+import invoiceRoutes from '@/routes/finance/invoices';
 import type { BreadcrumbItem, NavItem } from '@/types';
 import { useAppearance } from '@/composables/useAppearance';
 
@@ -78,10 +79,16 @@ const mainNavItems: NavItem[] = [
         href: catalogueRoutes.index(),
         icon: Barcode,
     },
-    { title: 'Companies', href: companyRoutes.index(), icon: Building2 },
-    { title: 'Contacts', href: contactRoutes.index(), icon: UserRound },
-    { title: 'Leads', href: leadRoutes.index(), icon: Target },
+
+    { title: 'CRM', href: companyRoutes.index(), icon: Building2 },
+
     { title: 'Projects', href: projectRoutes.index(), icon: FolderKanban },
+
+    { title: 'Sales', href: quotationRoutes.index(), icon: Receipt },
+
+    { title: 'Finance', href: invoiceRoutes.index(), icon: FileText },
+
+    { title: 'System', href: settingsRoutes.index(), icon: SettingsIcon },
 ];
 
 const rightNavItems: NavItem[] = [

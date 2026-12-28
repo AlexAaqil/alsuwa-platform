@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Invoice {{ $invoice->reference }}</title>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; font-size: 14px; color: #0f172a; line-height: 1.6; max-width: 600px; margin: 0 auto; padding: 20px;">
+
+    <p>Hello {{ $invoice->company?->name ?? $invoice->lead?->fullName() ?? 'there' }},</p>
+
+    <p>
+        Please find attached invoice <strong>{{ $invoice->reference }}</strong>
+        for <strong>{{ $invoice->title }}</strong>.
+    </p>
+
+    <p>
+        Total: <strong>{{ $invoice->currency }} {{ number_format((float) $invoice->total, 2) }}</strong>.
+        @if ($invoice->due_date)
+            Payment is due by <strong>{{ $invoice->due_date->format('F j, Y') }}</strong>.
+        @endif
+    </p>
+
+    @if ($invoice->description)
+        <p style="color: #334155;">{{ $invoice->description }}</p>
+    @endif
+
+    @if ($invoice->payment_instructions)
+        <p style="background-color: #f8fafc; padding: 12px; border-left: 3px solid #1e3a8a;">
+            <strong>How to pay:</strong><br>
+            {!! nl2br(e($invoice->payment_instructions)) !!}
+        </p>
+    @endif
+
+    <p>
+        The full invoice is attached as a PDF. If you have any questions, please reply to this email.
+    </p>
+
+    <p>Kind regards,<br>
+        <strong>{{ \Modules\System\Models\Setting::get('company_name', 'Alsuwa') }}</strong>
+    </p>
+
+    <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 30px 0 20px 0;">
+
+    <p style="font-size: 11px; color: #64748b;">
+        {{ \Modules\System\Models\Setting::get('company_name') }}
+        @if (\Modules\System\Models\Setting::get('company_email'))
+            · {{ \Modules\System\Models\Setting::get('company_email') }}
+        @endif
+        @if (\Modules\System\Models\Setting::get('company_phone'))
+            · {{ \Modules\System\Models\Setting::get('company_phone') }}
+        @endif
+    </p>
+
+</body>
+</html>

@@ -8,6 +8,7 @@ import Pagination from '@/components/custom/Pagination.vue';
 import { Pencil, Trash2, Eye } from '@lucide/vue';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { Lead, LeadOptions, LeadStage, LeadSource } from '@/types/crm';
+import CrmBreadcrumbs from '../components/CrmBreadcrumbs.vue';
 
 interface Props {
     leads: {
@@ -95,6 +96,8 @@ function formatMoney(amount: string | null, currency: string): string {
 
 <template>
     <Head title="Leads" />
+
+    <CrmBreadcrumbs current-page="contacts" />
 
     <AppPageHeader
         resourceName="Leads"

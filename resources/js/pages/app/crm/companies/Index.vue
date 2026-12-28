@@ -8,6 +8,7 @@ import DeleteConfirmationDialog from '@/components/custom/DeleteConfirmation.vue
 import Pagination from '@/components/custom/Pagination.vue';
 import { Pencil, Trash2, Eye } from '@lucide/vue';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import CrmBreadcrumbs from '../components/CrmBreadcrumbs.vue';
 
 interface Company {
     id: number;
@@ -67,6 +68,8 @@ const getDisplayRange = computed(() => {
 
 <template>
     <Head title="Companies" />
+
+    <CrmBreadcrumbs current-page="companies" />
 
     <AppPageHeader
         resourceName="Companies"

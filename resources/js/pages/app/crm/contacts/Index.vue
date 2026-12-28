@@ -8,6 +8,7 @@ import DeleteConfirmationDialog from '@/components/custom/DeleteConfirmation.vue
 import Pagination from '@/components/custom/Pagination.vue';
 import { Pencil, Trash2, Star } from '@lucide/vue';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import CrmBreadcrumbs from '../components/CrmBreadcrumbs.vue';
 
 interface Props {
     contacts: {
@@ -60,6 +61,8 @@ const hasActiveFilters = computed(() => !!search.value || !!companyFilter.value)
 
 <template>
     <Head title="Contacts" />
+
+    <CrmBreadcrumbs current-page="contacts" />
 
     <AppPageHeader
         resourceName="Contacts"

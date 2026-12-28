@@ -48,7 +48,9 @@ watch(() => props.modelValue, (value) => {
     <div class="AppPageHeader grid lg:grid-cols-3 gap-4 md:gap-6 mb-4">
         <div class="info">
             <h1 class="pageheader__heading font-semibold">{{ resourceName }}</h1>
-            <p class="pageheader__subheading text-sm text-muted-foreground">{{ subheading }}</p>
+            <p class="pageheader__subheading text-sm text-muted-foreground">
+                <slot name="subheading">{{ subheading }}</slot>
+            </p>
         </div>
         
         <div class="search lg:flex lg:justify-center">

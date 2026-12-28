@@ -31,6 +31,12 @@ class DatabaseSeeder extends Seeder
             \Modules\CRM\Database\Seeders\LeadSeeder::class,
 
             \Modules\Project\Database\Seeders\ProjectSeeder::class,
+
+            \Modules\Sale\Database\Seeders\QuotationSeeder::class,
+            \Modules\Sale\Database\Seeders\OrderSeeder::class,
+            \Modules\Finance\Database\Seeders\FinanceSeeder::class,
+
+            \Modules\System\Database\Seeders\SettingSeeder::class
         ]);
     }
 }
