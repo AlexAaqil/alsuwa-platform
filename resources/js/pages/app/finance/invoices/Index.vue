@@ -110,7 +110,7 @@ const getDisplayRange = computed(() => {
         <button
             v-if="hasActiveFilters"
             type="button"
-            class="text-sm text-indigo-600 hover:underline justify-self-end"
+            class="text-sm text-indigo-600 dark:text-indigo-200 hover:underline justify-self-end"
             @click="clearFilters"
         >
             Clear filters
@@ -129,7 +129,7 @@ const getDisplayRange = computed(() => {
                 <div>
                     <Link
                         :href="invoiceRoutes.show(inv.uuid).url"
-                        class="font-medium text-indigo-600 hover:underline"
+                        class="font-medium text-indigo-600 dark:text-indigo-200 hover:underline"
                     >
                         {{ inv.reference }}
                     </Link>
@@ -172,21 +172,21 @@ const getDisplayRange = computed(() => {
             <div class="flex items-center gap-3 pt-3 border-t border-border">
                 <Link
                     :href="invoiceRoutes.show(inv.uuid).url"
-                    class="text-xs text-indigo-600 hover:underline flex items-center gap-1"
+                    class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline flex items-center gap-1"
                 >
                     <Eye class="w-3 h-3" /> View
                 </Link>
                 <a
                     :href="invoiceRoutes.downloadPdf(inv.uuid).url"
                     target="_blank"
-                    class="text-xs text-indigo-600 hover:underline flex items-center gap-1"
+                    class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline flex items-center gap-1"
                 >
                     <Download class="w-3 h-3" /> PDF
                 </a>
                 <Link
                     v-if="inv.is_editable"
                     :href="invoiceRoutes.edit(inv.uuid).url"
-                    class="text-xs text-indigo-600 hover:underline flex items-center gap-1"
+                    class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline flex items-center gap-1"
                 >
                     <Pencil class="w-3 h-3" /> Edit
                 </Link>
@@ -211,7 +211,7 @@ const getDisplayRange = computed(() => {
     </div>
 
     <!-- Desktop table -->
-    <div class="hidden md:block table-wrapper">
+    <div class="hidden md:block table__wrapper">
         <Table>
             <TableHeader>
                 <TableRow>
@@ -221,9 +221,9 @@ const getDisplayRange = computed(() => {
                     <TableHead>Status</TableHead>
                     <TableHead>Issued</TableHead>
                     <TableHead>Due</TableHead>
-                    <TableHead class="text-right">Total</TableHead>
-                    <TableHead class="text-right">Paid</TableHead>
-                    <TableHead class="text-right">Balance</TableHead>
+                    <TableHead>Total</TableHead>
+                    <TableHead>Paid</TableHead>
+                    <TableHead>Balance</TableHead>
                     <TableHead class="actions">Actions</TableHead>
                 </TableRow>
             </TableHeader>
@@ -236,7 +236,7 @@ const getDisplayRange = computed(() => {
                     <TableCell>
                         <Link
                             :href="invoiceRoutes.show(inv.uuid).url"
-                            class="font-medium text-indigo-600 hover:underline"
+                            class="font-medium text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             {{ inv.reference }}
                         </Link>
@@ -262,18 +262,18 @@ const getDisplayRange = computed(() => {
                     <TableCell :class="inv.is_overdue ? 'text-red-600 font-medium' : ''">
                         {{ formatDate(inv.due_date) }}
                     </TableCell>
-                    <TableCell class="text-right font-medium whitespace-nowrap">
+                    <TableCell class="font-medium whitespace-nowrap">
                         {{ formatMoney(inv.total, inv.currency) }}
                     </TableCell>
-                    <TableCell class="text-right whitespace-nowrap text-green-600">
+                    <TableCell class="whitespace-nowrap text-green-600">
                         {{ formatMoney(inv.amount_paid, inv.currency) }}
                     </TableCell>
-                    <TableCell class="text-right whitespace-nowrap font-medium"
+                    <TableCell class="whitespace-nowrap font-medium"
                         :class="Number(inv.balance_due) > 0 ? 'text-amber-700' : 'text-green-600'">
                         {{ formatMoney(inv.balance_due, inv.currency) }}
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link :href="invoiceRoutes.show(inv.uuid).url" class="action edit" title="View">
                                 <Eye />
                             </Link>
@@ -288,7 +288,6 @@ const getDisplayRange = computed(() => {
                             <Link v-if="inv.is_editable" :href="invoiceRoutes.edit(inv.uuid).url" class="action edit" title="Edit">
                                 <Pencil />
                             </Link>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="invoiceRoutes.destroy(inv.uuid).url"
                                 title="Delete Invoice?"

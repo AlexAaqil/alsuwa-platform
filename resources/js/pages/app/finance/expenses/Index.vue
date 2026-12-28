@@ -81,12 +81,12 @@ const getDisplayRange = computed(() => {
             <option value="">All projects</option>
             <option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option>
         </select>
-        <button v-if="hasActiveFilters" @click="clearFilters" class="text-sm text-indigo-600 hover:underline justify-self-end">
+        <button v-if="hasActiveFilters" @click="clearFilters" class="text-sm text-indigo-600 dark:text-indigo-200 hover:underline justify-self-end">
             Clear filters
         </button>
     </div>
 
-    <div class="hidden md:block table-wrapper">
+    <div class="hidden md:block table__wrapper">
         <Table>
             <TableHeader>
                 <TableRow>
@@ -119,11 +119,10 @@ const getDisplayRange = computed(() => {
                         {{ formatMoney(e.amount, e.currency) }}
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link :href="expenseRoutes.edit(e.uuid).url" class="action edit" title="Edit">
                                 <Pencil />
                             </Link>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="expenseRoutes.destroy(e.uuid).url"
                                 title="Delete Expense?"
@@ -158,7 +157,7 @@ const getDisplayRange = computed(() => {
                 {{ e.category?.name ?? 'Uncategorized' }} · {{ e.vendor ?? '—' }}
             </p>
             <div class="flex gap-3 pt-3 border-t">
-                <Link :href="expenseRoutes.edit(e.uuid).url" class="text-xs text-indigo-600 hover:underline">Edit</Link>
+                <Link :href="expenseRoutes.edit(e.uuid).url" class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline">Edit</Link>
                 <DeleteConfirmationDialog
                     :url="expenseRoutes.destroy(e.uuid).url"
                     title="Delete Expense?"

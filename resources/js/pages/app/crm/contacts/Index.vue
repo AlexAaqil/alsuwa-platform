@@ -82,7 +82,7 @@ const hasActiveFilters = computed(() => !!search.value || !!companyFilter.value)
         <button
             v-if="hasActiveFilters"
             type="button"
-            class="text-sm text-indigo-600 hover:underline"
+            class="text-sm text-indigo-600 dark:text-indigo-200 hover:underline"
             @click="clearFilters"
         >
             Clear filters
@@ -112,7 +112,7 @@ const hasActiveFilters = computed(() => !!search.value || !!companyFilter.value)
                         <Link
                             v-if="contact.company"
                             :href="companyRoutes.show(contact.company.uuid).url"
-                            class="text-indigo-600 hover:underline"
+                            class="text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             {{ contact.company.name }}
                         </Link>
@@ -126,11 +126,9 @@ const hasActiveFilters = computed(() => !!search.value || !!companyFilter.value)
                         <div class="actions-wrapper">
                             <Link
                                 :href="contactRoutes.edit(contact.uuid).url"
-                                class="text-indigo-600 hover:underline mr-3"
                             >
                                 <Pencil />
                             </Link>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="contactRoutes.destroy(contact.uuid).url"
                                 title="Delete Contact?"

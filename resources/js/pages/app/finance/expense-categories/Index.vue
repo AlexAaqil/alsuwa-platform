@@ -49,7 +49,7 @@ const getDisplayRange = computed(() => {
         @search="handleSearch"
     />
 
-    <div class="hidden md:block table-wrapper">
+    <div class="hidden md:block table__wrapper">
         <Table>
             <TableHeader>
                 <TableRow>
@@ -78,9 +78,8 @@ const getDisplayRange = computed(() => {
                         </span>
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link :href="expenseCategoryRoutes.edit(c.uuid).url" class="action edit"><Pencil /></Link>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="expenseCategoryRoutes.destroy(c.uuid).url"
                                 title="Delete Category?"

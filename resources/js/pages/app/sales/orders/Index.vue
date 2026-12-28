@@ -212,7 +212,7 @@ const getDisplayRange = computed(() => {
     </div>
 
     <!-- Desktop table -->
-    <div class="hidden md:block table-wrapper">
+    <div class="hidden md:block table__wrapper">
         <Table>
             <TableHeader>
                 <TableRow>
@@ -232,7 +232,7 @@ const getDisplayRange = computed(() => {
                     <TableCell>
                         <Link
                             :href="orderRoutes.show(o.uuid).url"
-                            class="font-medium text-indigo-600 hover:underline"
+                            class="font-medium text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             {{ o.reference }}
                         </Link>
@@ -247,7 +247,7 @@ const getDisplayRange = computed(() => {
                         <Link
                             v-if="o.quotation"
                             :href="`/sales/quotations/${o.quotation.uuid}`"
-                            class="text-xs text-indigo-600 hover:underline"
+                            class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             {{ o.quotation.reference }}
                         </Link>
@@ -269,7 +269,7 @@ const getDisplayRange = computed(() => {
                         {{ formatMoney(o.total, o.currency) }}
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link
                                 :href="orderRoutes.show(o.uuid).url"
                                 class="action edit"
@@ -285,7 +285,6 @@ const getDisplayRange = computed(() => {
                             >
                                 <Pencil />
                             </Link>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="orderRoutes.destroy(o.uuid).url"
                                 title="Delete Order?"

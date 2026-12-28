@@ -98,7 +98,7 @@ const getDisplayRange = computed(() => {
                     <TableCell>
                         <Link
                             :href="companyRoutes.show(company.uuid).url"
-                            class="font-medium text-indigo-600 hover:underline"
+                            class="font-medium text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             {{ company.name }}
                         </Link>
@@ -130,10 +130,9 @@ const getDisplayRange = computed(() => {
                         </button>
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link
                                 :href="companyRoutes.show(company.uuid).url"
-                                class="text-indigo-600 hover:underline mr-3"
                                 title="View"
                             >
                                 <Eye />
@@ -141,13 +140,10 @@ const getDisplayRange = computed(() => {
 
                             <Link
                                 :href="companyRoutes.edit(company.uuid).url"
-                                class="text-indigo-600 hover:underline mr-3"
                                 title="Edit"
                             >
                                 <Pencil />
                             </Link>
-
-                            <span class="divider">|</span>
 
                             <DeleteConfirmationDialog
                                 :url="companyRoutes.destroy(company.uuid).url"
@@ -158,7 +154,7 @@ const getDisplayRange = computed(() => {
                                 confirm-text="Delete Company"
                             >
                                 <template #trigger>
-                                    <button class="action delete p-2">
+                                    <button class="action delete">
                                         <Trash2 />
                                     </button>
                                 </template>

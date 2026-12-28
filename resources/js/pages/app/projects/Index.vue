@@ -161,7 +161,7 @@ const getDisplayRange = computed(() => {
         <button
             v-if="hasActiveFilters"
             type="button"
-            class="text-sm text-indigo-600 hover:underline justify-self-end"
+            class="text-sm text-indigo-600 dark:text-indigo-200 hover:underline justify-self-end"
             @click="clearFilters"
         >
             Clear filters
@@ -179,7 +179,7 @@ const getDisplayRange = computed(() => {
                 <div>
                     <Link
                         :href="projectRoutes.show(project.uuid).url"
-                        class="font-semibold text-base text-indigo-600 hover:underline"
+                        class="font-semibold text-base text-indigo-600 dark:text-indigo-200 hover:underline"
                     >
                         {{ project.name }}
                     </Link>
@@ -232,13 +232,13 @@ const getDisplayRange = computed(() => {
             <div class="flex items-center gap-3 pt-3 border-t border-border">
                 <Link
                     :href="projectRoutes.show(project.uuid).url"
-                    class="text-xs text-indigo-600 hover:underline flex items-center gap-1"
+                    class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline flex items-center gap-1"
                 >
                     <Eye class="w-3 h-3" /> View
                 </Link>
                 <Link
                     :href="projectRoutes.edit(project.uuid).url"
-                    class="text-xs text-indigo-600 hover:underline flex items-center gap-1"
+                    class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline flex items-center gap-1"
                 >
                     <Pencil class="w-3 h-3" /> Edit
                 </Link>
@@ -273,7 +273,7 @@ const getDisplayRange = computed(() => {
     </div>
 
     <!-- Desktop table -->
-    <div class="hidden md:block table-wrapper">
+    <div class="hidden md:block table__wrapper">
         <Table>
             <TableHeader>
                 <TableRow>
@@ -298,7 +298,7 @@ const getDisplayRange = computed(() => {
                     <TableCell>
                         <Link
                             :href="projectRoutes.show(project.uuid).url"
-                            class="font-medium text-indigo-600 hover:underline"
+                            class="font-medium text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             {{ project.name }}
                         </Link>
@@ -355,7 +355,7 @@ const getDisplayRange = computed(() => {
                         </div>
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link
                                 :href="projectRoutes.show(project.uuid).url"
                                 class="action edit"
@@ -379,7 +379,6 @@ const getDisplayRange = computed(() => {
                                 <ArchiveRestore v-if="!project.is_active" />
                                 <Archive v-else />
                             </button>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="projectRoutes.destroy(project.uuid).url"
                                 title="Delete Project?"

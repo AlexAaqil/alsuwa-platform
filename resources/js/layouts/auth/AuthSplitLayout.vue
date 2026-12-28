@@ -19,7 +19,13 @@ defineProps<{
         <div
             class="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r"
         >
-            <div class="absolute inset-0 bg-zinc-900" />
+            <!-- image + gradient overlay (nicer than flat black) -->
+            <div
+                class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('/assets/images/auth-bg.jpg')"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
+
             <Link
                 :href="home()"
                 class="relative z-20 flex items-center text-lg font-medium"
@@ -27,7 +33,23 @@ defineProps<{
                 <AppLogoIcon class="mr-2 size-8 fill-current text-white" />
                 {{ name }}
             </Link>
+
+            <div class="relative z-20 mt-auto max-w-md space-y-4">
+                <blockquote class="space-y-3">
+                    <p class="text-xl leading-snug font-medium">
+                        "We stopped guessing and now have actual insights to our business data."
+                    </p>
+                    <footer class="flex items-center gap-3">
+                        <div class="size-9 rounded-full bg-white/20" /> <!-- avatar slot -->
+                        <div class="text-sm">
+                            <p class="font-medium">Alex Wambui</p>
+                            <p class="text-zinc-300">Founder, Alsuwa</p>
+                        </div>
+                    </footer>
+                </blockquote>
+            </div>
         </div>
+
         <div class="lg:p-8">
             <div
                 class="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]"

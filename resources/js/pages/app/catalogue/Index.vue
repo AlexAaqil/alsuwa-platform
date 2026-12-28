@@ -149,7 +149,7 @@ const hasActiveFilters = computed(
                 <span
                     v-for="category in item.categories"
                     :key="category.id"
-                    class="inline-block text-xs bg-gray-100 rounded px-2 py-0.5 mr-1 mb-1"
+                    class="inline-block text-xs bg-gray-100 dark:bg-transparent rounded px-2 py-0.5 mr-1 mb-1"
                 >
                     {{ category.name }}
                 </span>
@@ -175,15 +175,12 @@ const hasActiveFilters = computed(
               </button>
             </TableCell>
             <TableCell class="actions">
-              <div class="actions-wrapper">
+              <div class="actions-buttons">
                 <Link
                     :href="catalogueRoutes.edit(item.uuid).url"
-                    class="text-indigo-600 hover:underline mr-3"
                 >
                     <Pencil />
                 </Link>
-
-                <span class="divider">|</span>
 
                 <DeleteConfirmationDialog
                         :url="catalogueRoutes.destroy(item.uuid).url"

@@ -98,7 +98,7 @@ const hasActiveFilters = computed(() => !!search.value);
                         </div>
                     </TableCell>
                     <TableCell>
-                        <code class="text-xs bg-gray-100 rounded px-1.5 py-0.5">
+                        <code class="text-xs bg-gray-100 dark:bg-transparent rounded px-1.5 py-0.5">
                             {{ category.slug }}
                         </code>
                     </TableCell>
@@ -123,15 +123,12 @@ const hasActiveFilters = computed(() => !!search.value);
                         </span>
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link
                                 :href="catalogueCategoryRoutes.edit(category.uuid).url"
-                                class="text-indigo-600 hover:underline mr-3"
                             >
                                 <Pencil />
                             </Link>
-
-                            <span class="divider">|</span>
 
                             <DeleteConfirmationDialog
                                 :url="catalogueCategoryRoutes.destroy(category.uuid).url"

@@ -97,7 +97,7 @@ function formatMoney(amount: string | null, currency: string): string {
 <template>
     <Head title="Leads" />
 
-    <CrmBreadcrumbs current-page="contacts" />
+    <CrmBreadcrumbs current-page="leads" />
 
     <AppPageHeader
         resourceName="Leads"
@@ -222,7 +222,7 @@ function formatMoney(amount: string | null, currency: string): string {
     </div>
 
     <!-- Desktop table -->
-    <div class="hidden md:block table-wrapper">
+    <div class="hidden md:block table__wrapper">
         <Table>
             <TableHeader>
                 <TableRow>
@@ -245,7 +245,7 @@ function formatMoney(amount: string | null, currency: string): string {
                     <TableCell>
                         <Link
                             :href="leadRoutes.show(lead.uuid).url"
-                            class="font-medium text-indigo-600 hover:underline"
+                            class="font-medium text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             {{ lead.full_name }}
                         </Link>
@@ -272,14 +272,14 @@ function formatMoney(amount: string | null, currency: string): string {
                     </TableCell>
                     <TableCell>{{ lead.owner?.name ?? '—' }}</TableCell>
                     <TableCell>
-                        <div class="text-xs">
+                        <div class="text-sm">
                             <div v-if="lead.email" class="truncate">{{ lead.email }}</div>
                             <div v-if="lead.phone" class="text-muted-foreground">{{ lead.phone }}</div>
                         </div>
                         <span v-if="!lead.email && !lead.phone" class="text-gray-400">—</span>
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link
                                 :href="leadRoutes.show(lead.uuid).url"
                                 class="action edit"
@@ -295,7 +295,6 @@ function formatMoney(amount: string | null, currency: string): string {
                             >
                                 <Pencil />
                             </Link>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="leadRoutes.destroy(lead.uuid).url"
                                 title="Delete Lead?"

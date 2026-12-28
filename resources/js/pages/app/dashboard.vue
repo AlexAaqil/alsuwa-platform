@@ -65,7 +65,7 @@ const maxCashFlow = Math.max(
     <AppPageHeader resourceName="Dashboard">
         <template #subheading>
             Alsuwa at a glance ·
-            <Link :href="reports()" class="text-indigo-600 hover:underline">
+            <Link :href="reports()" class="text-indigo-600 dark:text-indigo-200 hover:underline">
                 Reports
             </Link>
         </template>
@@ -74,29 +74,29 @@ const maxCashFlow = Math.max(
     <!-- Stat cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         <!-- Revenue -->
-        <div class="bg-white dark:bg-gray-800 rounded shadow p-5">
+        <div class="bg-white dark:bg-gray-900 rounded shadow p-5">
             <div class="flex items-center justify-between mb-3">
-                <div class="text-xs text-muted-foreground uppercase tracking-wide">Revenue collected · this month</div>
+                <div class="text-xs text-muted-foreground dark:text-gray-100 uppercase tracking-wide">Revenue collected · this month</div>
                 <TrendingUp class="w-5 h-5 text-green-600" />
             </div>
-            <div class="text-2xl font-semibold text-green-700">
+            <div class="text-2xl font-semibold text-green-600">
                 {{ fmt(stats.revenue_collected) }}
             </div>
-            <div class="text-xs text-muted-foreground mt-2">
+            <div class="text-xs text-muted-foreground dark:text-gray-100 mt-2">
                 All payments received this month
             </div>
         </div>
 
         <!-- Outstanding invoices -->
-        <div class="bg-white dark:bg-gray-800 rounded shadow p-5">
+        <div class="bg-white dark:bg-gray-900 rounded shadow p-5">
             <div class="flex items-center justify-between mb-3">
-                <div class="text-xs text-muted-foreground uppercase tracking-wide">Outstanding</div>
+                <div class="text-xs text-muted-foreground dark:text-gray-100 uppercase tracking-wide">Outstanding</div>
                 <AlertTriangle class="w-5 h-5" :class="stats.outstanding_invoices.overdue_count > 0 ? 'text-red-600' : 'text-amber-600'" />
             </div>
             <div class="text-2xl font-semibold text-amber-700">
                 {{ fmt(stats.outstanding_invoices.total) }}
             </div>
-            <div class="text-xs text-muted-foreground mt-2">
+            <div class="text-xs text-muted-foreground dark:text-gray-100 mt-2">
                 {{ stats.outstanding_invoices.count }} invoice{{ stats.outstanding_invoices.count === 1 ? '' : 's' }}
                 <span v-if="stats.outstanding_invoices.overdue_count > 0" class="text-red-600 font-medium">
                     · {{ stats.outstanding_invoices.overdue_count }} overdue ({{ fmt(stats.outstanding_invoices.overdue_total) }})
@@ -105,41 +105,41 @@ const maxCashFlow = Math.max(
         </div>
 
         <!-- Pipeline -->
-        <div class="bg-white dark:bg-gray-800 rounded shadow p-5">
+        <div class="bg-white dark:bg-gray-900 rounded shadow p-5">
             <div class="flex items-center justify-between mb-3">
-                <div class="text-xs text-muted-foreground uppercase tracking-wide">Open pipeline</div>
-                <Target class="w-5 h-5 text-indigo-600" />
+                <div class="text-xs text-muted-foreground dark:text-gray-100 uppercase tracking-wide">Open pipeline</div>
+                <Target class="w-5 h-5 text-indigo-600 dark:text-indigo-200" />
             </div>
-            <div class="text-2xl font-semibold text-indigo-700">
+            <div class="text-2xl font-semibold text-indigo-700 dark:text-indigo-200">
                 {{ fmt(stats.pipeline.value) }}
             </div>
-            <div class="text-xs text-muted-foreground mt-2">
+            <div class="text-xs text-muted-foreground dark:text-gray-100 mt-2">
                 {{ stats.pipeline.count }} lead{{ stats.pipeline.count === 1 ? '' : 's' }} in play
             </div>
         </div>
 
         <!-- Active projects -->
-        <div class="bg-white dark:bg-gray-800 rounded shadow p-5">
+        <div class="bg-white dark:bg-gray-900 rounded shadow p-5">
             <div class="flex items-center justify-between mb-3">
-                <div class="text-xs text-muted-foreground uppercase tracking-wide">Active projects</div>
-                <FolderKanban class="w-5 h-5 text-blue-600" />
+                <div class="text-xs text-muted-foreground dark:text-gray-100 uppercase tracking-wide">Active projects</div>
+                <FolderKanban class="w-5 h-5 text-blue-600 dark:text-indigo-200" />
             </div>
-            <div class="text-2xl font-semibold text-blue-700">
+            <div class="text-2xl font-semibold text-blue-700 dark:text-indigo-200">
                 {{ stats.active_projects.count }}
             </div>
-            <div class="text-xs text-muted-foreground mt-2">
+            <div class="text-xs text-muted-foreground dark:text-gray-100 mt-2">
                 {{ stats.active_projects.staff }} staff logged time (last 30 days)
             </div>
         </div>
     </div>
 
     <!-- Cash flow chart -->
-    <div class="bg-white dark:bg-gray-800 rounded shadow p-6 mb-8">
+    <div class="bg-white dark:bg-gray-900 rounded shadow p-6 mb-8">
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-lg font-semibold">Cash in vs out · last 12 months</h2>
             <div class="flex items-center gap-4 text-xs">
                 <span class="flex items-center gap-1">
-                    <span class="inline-block w-3 h-3 bg-green-500 rounded-sm"></span> In
+                    <span class="inline-block w-3 h-3 bg-green-600 rounded-sm"></span> In
                 </span>
                 <span class="flex items-center gap-1">
                     <span class="inline-block w-3 h-3 bg-red-500 rounded-sm"></span> Out
@@ -173,19 +173,19 @@ const maxCashFlow = Math.max(
 
         <div class="grid grid-cols-3 gap-4 mt-4 pt-4 border-t text-sm">
             <div>
-                <div class="text-muted-foreground text-xs uppercase">Total in</div>
-                <div class="font-semibold text-green-700">
+                <div class="text-muted-foreground dark:text-gray-100 text-xs uppercase">Total in</div>
+                <div class="font-semibold text-green-600">
                     {{ fmt(cashFlow.reduce((s, m) => s + m.in, 0)) }}
                 </div>
             </div>
             <div>
-                <div class="text-muted-foreground text-xs uppercase">Total out</div>
+                <div class="text-muted-foreground dark:text-gray-100 text-xs uppercase">Total out</div>
                 <div class="font-semibold text-red-700">
                     {{ fmt(cashFlow.reduce((s, m) => s + m.out, 0)) }}
                 </div>
             </div>
             <div>
-                <div class="text-muted-foreground text-xs uppercase">Net</div>
+                <div class="text-muted-foreground dark:text-gray-100 text-xs uppercase">Net</div>
                 <div class="font-semibold"
                     :class="cashFlow.reduce((s, m) => s + m.in - m.out, 0) >= 0 ? 'text-green-700' : 'text-red-700'">
                     {{ fmt(cashFlow.reduce((s, m) => s + m.in - m.out, 0)) }}
@@ -201,7 +201,7 @@ const maxCashFlow = Math.max(
             <h2 class="text-lg font-semibold">Needs attention</h2>
 
             <!-- Overdue invoices -->
-            <div class="bg-white dark:bg-gray-800 rounded shadow">
+            <div class="bg-white dark:bg-gray-900 rounded shadow">
                 <div class="flex items-center justify-between p-4 border-b">
                     <div class="flex items-center gap-2">
                         <AlertTriangle class="w-4 h-4 text-red-600" />
@@ -211,7 +211,7 @@ const maxCashFlow = Math.max(
                             {{ needsAttention.overdue_invoices.count }}
                         </span>
                     </div>
-                    <Link :href="invoiceRoutes.index()" class="text-xs text-indigo-600 hover:underline">
+                    <Link :href="invoiceRoutes.index()" class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline">
                         View all →
                     </Link>
                 </div>
@@ -224,7 +224,7 @@ const maxCashFlow = Math.max(
                     <tbody>
                         <tr v-for="inv in needsAttention.overdue_invoices.items" :key="inv.uuid" class="border-t">
                             <td class="px-4 py-2">
-                                <Link :href="invoiceRoutes.show(inv.uuid).url" class="text-indigo-600 hover:underline font-medium">
+                                <Link :href="invoiceRoutes.show(inv.uuid).url" class="text-indigo-600 dark:text-indigo-200 hover:underline font-medium">
                                     {{ inv.reference }}
                                 </Link>
                                 <div class="text-xs text-muted-foreground">{{ inv.client }}</div>
@@ -241,7 +241,7 @@ const maxCashFlow = Math.max(
             </div>
 
             <!-- Overdue projects -->
-            <div class="bg-white dark:bg-gray-800 rounded shadow">
+            <div class="bg-white dark:bg-gray-900 rounded shadow">
                 <div class="flex items-center justify-between p-4 border-b">
                     <div class="flex items-center gap-2">
                         <AlertTriangle class="w-4 h-4 text-amber-600" />
@@ -251,7 +251,7 @@ const maxCashFlow = Math.max(
                             {{ needsAttention.overdue_projects.count }}
                         </span>
                     </div>
-                    <Link :href="projectRoutes.index()" class="text-xs text-indigo-600 hover:underline">
+                    <Link :href="projectRoutes.index()" class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline">
                         View all →
                     </Link>
                 </div>
@@ -264,7 +264,7 @@ const maxCashFlow = Math.max(
                     <tbody>
                         <tr v-for="p in needsAttention.overdue_projects.items" :key="p.uuid" class="border-t">
                             <td class="px-4 py-2">
-                                <Link :href="projectRoutes.show(p.uuid).url" class="text-indigo-600 hover:underline font-medium">
+                                <Link :href="projectRoutes.show(p.uuid).url" class="text-indigo-600 dark:text-indigo-200 hover:underline font-medium">
                                     {{ p.name }}
                                 </Link>
                                 <div class="text-xs text-muted-foreground">{{ p.client || '—' }}</div>
@@ -283,7 +283,7 @@ const maxCashFlow = Math.max(
             <h2 class="text-lg font-semibold">Recent activity</h2>
 
             <!-- Recent payments -->
-            <div class="bg-white dark:bg-gray-800 rounded shadow">
+            <div class="bg-white dark:bg-gray-900 rounded shadow">
                 <div class="p-4 border-b text-sm font-medium">Recent payments</div>
                 <div v-if="recentActivity.payments.length === 0" class="p-4 text-xs text-muted-foreground">No recent payments</div>
                 <div v-else class="divide-y">
@@ -295,7 +295,7 @@ const maxCashFlow = Math.max(
                     >
                         <div class="flex justify-between text-sm">
                             <span class="font-medium">{{ p.company }}</span>
-                            <span class="font-medium text-green-700">{{ fmt(p.amount, p.currency) }}</span>
+                            <span class="font-medium text-green-600">{{ fmt(p.amount, p.currency) }}</span>
                         </div>
                         <div class="text-xs text-muted-foreground">{{ p.reference }} · {{ fmtDate(p.date) }}</div>
                     </Link>
@@ -303,7 +303,7 @@ const maxCashFlow = Math.max(
             </div>
 
             <!-- Recent invoices -->
-            <div class="bg-white dark:bg-gray-800 rounded shadow">
+            <div class="bg-white dark:bg-gray-900 rounded shadow">
                 <div class="p-4 border-b text-sm font-medium">Recent invoices</div>
                 <div v-if="recentActivity.invoices.length === 0" class="p-4 text-xs text-muted-foreground">No recent invoices</div>
                 <div v-else class="divide-y">
@@ -323,7 +323,7 @@ const maxCashFlow = Math.max(
             </div>
 
             <!-- Recent orders -->
-            <div class="bg-white dark:bg-gray-800 rounded shadow">
+            <div class="bg-white dark:bg-gray-900 rounded shadow">
                 <div class="p-4 border-b text-sm font-medium">Recent orders</div>
                 <div v-if="recentActivity.orders.length === 0" class="p-4 text-xs text-muted-foreground">No recent orders</div>
                 <div v-else class="divide-y">

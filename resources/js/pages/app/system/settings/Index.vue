@@ -46,7 +46,7 @@ function submit() {
 
     <form @submit.prevent="submit" class="space-y-8 max-w-3xl">
         <!-- Company info -->
-        <section class="bg-white dark:bg-gray-800 rounded shadow p-6">
+        <section class="bg-white dark:bg-gray-900 rounded shadow p-6">
             <h2 class="text-lg font-semibold mb-4">Company information</h2>
 
             <div class="space-y-4">
@@ -86,7 +86,7 @@ function submit() {
         </section>
 
         <!-- Defaults -->
-        <section class="bg-white dark:bg-gray-800 rounded shadow p-6">
+        <section class="bg-white dark:bg-gray-900 rounded shadow p-6">
             <h2 class="text-lg font-semibold mb-4">Defaults</h2>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -128,7 +128,7 @@ function submit() {
         </section>
 
         <!-- Document terms -->
-        <section class="bg-white dark:bg-gray-800 rounded shadow p-6">
+        <section class="bg-white dark:bg-gray-900 rounded shadow p-6">
             <h2 class="text-lg font-semibold mb-4">Document terms</h2>
 
             <div class="space-y-4">
@@ -171,7 +171,7 @@ function submit() {
         </section>
 
         <!-- HR defaults -->
-        <section class="bg-white dark:bg-gray-800 rounded shadow p-6">
+        <section class="bg-white dark:bg-gray-900 rounded shadow p-6">
             <h2 class="text-lg font-semibold mb-4">HR defaults</h2>
             <p class="text-sm text-muted-foreground mb-4">
                 These will be used by the HR module once it's built.

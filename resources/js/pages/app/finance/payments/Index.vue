@@ -85,12 +85,12 @@ const getDisplayRange = computed(() => {
             <option value="no">Attached to invoices</option>
             <option value="yes">Standalone only</option>
         </select>
-        <button v-if="hasActiveFilters" @click="clearFilters" class="text-sm text-indigo-600 hover:underline justify-self-end">
+        <button v-if="hasActiveFilters" @click="clearFilters" class="text-sm text-indigo-600 dark:text-indigo-200 hover:underline justify-self-end">
             Clear filters
         </button>
     </div>
 
-    <div class="hidden md:block table-wrapper">
+    <div class="hidden md:block table__wrapper">
         <Table>
             <TableHeader>
                 <TableRow>
@@ -116,7 +116,7 @@ const getDisplayRange = computed(() => {
                         <Link
                             v-if="p.invoice"
                             :href="`/finance/invoices/${p.invoice.uuid}`"
-                            class="text-indigo-600 hover:underline text-sm"
+                            class="text-indigo-600 dark:text-indigo-200 hover:underline text-sm"
                         >
                             {{ p.invoice.reference }}
                         </Link>
@@ -124,15 +124,14 @@ const getDisplayRange = computed(() => {
                     </TableCell>
                     <TableCell>{{ p.method_label }}</TableCell>
                     <TableCell>{{ p.reference_number ?? '—' }}</TableCell>
-                    <TableCell class="text-right font-medium whitespace-nowrap text-green-700">
+                    <TableCell class="text-right font-medium whitespace-nowrap text-green-700 dark:text-green-600">
                         {{ formatMoney(p.amount, p.currency) }}
                     </TableCell>
                     <TableCell class="actions">
-                        <div class="actions-wrapper">
+                        <div class="actions-buttons">
                             <Link :href="paymentRoutes.edit(p.uuid).url" class="action edit" title="Edit">
                                 <Pencil />
                             </Link>
-                            <span class="divider">|</span>
                             <DeleteConfirmationDialog
                                 :url="paymentRoutes.destroy(p.uuid).url"
                                 title="Delete Payment?"
@@ -168,7 +167,7 @@ const getDisplayRange = computed(() => {
                 {{ p.invoice ? p.invoice.reference : 'Standalone' }} · {{ p.method_label }}
             </p>
             <div class="flex gap-3 pt-3 border-t">
-                <Link :href="paymentRoutes.edit(p.uuid).url" class="text-xs text-indigo-600 hover:underline">Edit</Link>
+                <Link :href="paymentRoutes.edit(p.uuid).url" class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline">Edit</Link>
                 <DeleteConfirmationDialog
                     :url="paymentRoutes.destroy(p.uuid).url"
                     title="Delete Payment?"

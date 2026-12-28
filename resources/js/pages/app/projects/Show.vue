@@ -265,7 +265,7 @@ const totalMinutes = computed(() =>
                                 >
                                     <AlertTriangle class="inline w-3 h-3" /> Overdue
                                 </span>
-                                <span v-if="group.milestone.completed_at" class="text-green-700">
+                                <span v-if="group.milestone.completed_at" class="text-green-700 dark:text-green-400">
                                     Completed {{ formatDate(group.milestone.completed_at) }}
                                 </span>
                                 <span v-if="group.milestone.is_billable && group.milestone.amount">
@@ -277,13 +277,13 @@ const totalMinutes = computed(() =>
                     <div class="flex items-center gap-2">
                         <Link
                             :href="taskRoutes.create(project.uuid).url + `?milestone=${group.milestone.id}`"
-                            class="text-xs text-indigo-600 hover:underline"
+                            class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             + task
                         </Link>
                         <Link
                             :href="milestoneRoutes.edit({ project: project.uuid, milestone: group.milestone.uuid }).url"
-                            class="text-xs text-indigo-600 hover:underline"
+                            class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline"
                         >
                             Edit
                         </Link>
@@ -309,7 +309,7 @@ const totalMinutes = computed(() =>
                 </div>
                 <table v-else class="w-full text-sm">
                     <tbody>
-                        <tr v-for="task in group.tasks" :key="task.id" class="border-t bg-gray-700">
+                        <tr v-for="task in group.tasks" :key="task.id" class="border-t bg-gray-100 dark:bg-gray-700">
                             <td class="px-4 py-2 w-8">
                                 <button
                                     type="button"
@@ -362,7 +362,7 @@ const totalMinutes = computed(() =>
                             <td class="px-4 py-2 text-right whitespace-nowrap">
                                 <Link
                                     :href="taskRoutes.edit({ project: project.uuid, task: task.uuid }).url"
-                                    class="text-xs text-indigo-600 hover:underline mr-2"
+                                    class="text-xs text-indigo-600 dark:text-indigo-200 hover:underline mr-2"
                                 >
                                     Edit
                                 </Link>
