@@ -1,1 +1,0 @@
-import{zt as e}from"./app-CR8okc9Q.js";function t(){let t=e(),n=()=>t.props.auth.user,r=e=>{let t=n();return t?t.roles.includes(e):!1};return{hasRole:r,hasAnyRole:e=>{let t=n();return t?e.some(e=>t.roles.includes(e)):!1},isSuperAdmin:()=>r(`super_admin`),isAdmin:()=>r(`admin`)}}export{t};
