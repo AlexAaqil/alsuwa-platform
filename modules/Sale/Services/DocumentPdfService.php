@@ -20,6 +20,10 @@ class DocumentPdfService
             'company' => $this->companyInfo(),
             'recipient' => $this->recipientInfo($invoice),
             'isPaid' => $invoice->status->value === 'paid',
+            'terms' => $invoice->terms ?: Setting::get('invoice_terms'),
+
+            'payment_instructions' => $invoice->payment_instructions
+                ?: \Modules\System\Models\Setting::get('invoice_payment_instructions'),
         ]);
     }
 

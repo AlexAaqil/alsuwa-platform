@@ -1,57 +1,35 @@
-<table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+<table style="width: 100%;">
     <thead>
-        <tr style="background-color: #f8fafc; border-bottom: 2px solid #1e3a8a;">
-            <th style="text-align: left; padding: 10px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px;">
+        <tr style="background: #F5F5F7; border-bottom: 1px solid #ededed;">
+            <th style="width: 60%; font-size: 14px; text-align: left; padding: 4px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px;">
                 Description
             </th>
-            <th style="text-align: right; padding: 10px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; width: 60px;">
-                Qty
-            </th>
-            <th style="text-align: left; padding: 10px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; width: 60px;">
-                Unit
-            </th>
-            <th style="text-align: right; padding: 10px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; width: 110px;">
-                Unit price
-            </th>
-            <th style="text-align: right; padding: 10px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; width: 70px;">
-                Disc.
-            </th>
-            <th style="text-align: right; padding: 10px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-transform: uppercase; letter-spacing: 0.5px; width: 110px;">
-                Line total
+            <th style="width: 40%; font-size: 14px; text-align: left; padding: 4px 0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px;">
+                Price (KES)
             </th>
         </tr>
     </thead>
     <tbody>
         @foreach ($document->items as $item)
-            <tr style="border-bottom: 1px solid #e2e8f0;">
-                <td style="padding: 10px 8px; font-size: 12px; color: #0f172a; vertical-align: top;">
-                    {{ $item->description }}
+            <tr style="border-bottom: 1px solid #ededed;">
+                <td style="width: 60%; padding: 4px 8px; vertical-align: top;">
+                    <div style="">{{ $item->description }}</div>
                     @if ($item->product)
-                        <div style="font-size: 10px; color: #64748b; margin-top: 2px;">
-                            {{ $item->product->name }}
-                        </div>
+                        <div class="" style=" margin-top: 2px;">{{ $item->product->name }}</div>
                     @endif
                 </td>
-                <td style="padding: 10px 8px; font-size: 12px; color: #0f172a; text-align: right;">
-                    {{ rtrim(rtrim(number_format((float) $item->quantity, 2, '.', ''), '0'), '.') }}
-                </td>
-                <td style="padding: 10px 8px; font-size: 12px; color: #64748b;">
-                    {{ $item->unit ?? '—' }}
-                </td>
-                <td style="padding: 10px 8px; font-size: 12px; color: #0f172a; text-align: right;">
-                    {{ $document->currency }} {{ number_format((float) $item->unit_price, 2) }}
-                </td>
-                <td style="padding: 10px 8px; font-size: 12px; color: #64748b; text-align: right;">
-                    @if ((float) $item->discount_percent > 0)
-                        {{ number_format((float) $item->discount_percent, 2) }}%
-                    @else
-                        —
-                    @endif
-                </td>
-                <td style="padding: 10px 8px; font-size: 12px; color: #0f172a; text-align: right; font-weight: 600;">
-                    {{ $document->currency }} {{ number_format((float) $item->line_total, 2) }}
+                <td style="width: 40%; padding: 4px 0; vertical-align: top; white-space: nowrap;">
+                    {{ number_format((float) $item->unit_price) }}
                 </td>
             </tr>
         @endforeach
+
+        {{-- Grand total anchor row --}}
+        <tr style="border-bottom: 1px solid #ededed;">
+            <td style="width: 60%; font-size: 14px; padding: 8px 8px; font-weight: 900; text-transform: uppercase;">Total</td>
+            <td style="width: 40%; font-size: 14px; padding: 10px 0; font-weight: 900; white-space: nowrap;">
+                {{ number_format((float) $document->total) }}
+            </td>
+        </tr>
     </tbody>
 </table>

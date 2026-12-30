@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { ref, computed, nextTick } from 'vue';
+import { ref, computed, nextTick, watch } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import invoiceRoutes from '@/routes/finance/invoices';
 import invoiceItemRoutes from '@/routes/finance/invoices/items';
 import paymentRoutes from '@/routes/finance/payments';
 import DeleteConfirmationDialog from '@/components/custom/DeleteConfirmation.vue';
 import {
-    Pencil, Trash2, Plus, Check, X, RotateCcw, Send, Download, DollarSign, Save,
+    Pencil, Trash2, Plus, Check, X, RotateCcw, Send, Download, DollarSign, Save, Eye
 } from '@lucide/vue';
 import type {
     FinanceOptions,
@@ -251,6 +251,44 @@ const canReopen = computed(() =>
 const canRecordPayment = computed(() =>
     props.invoice.status !== 'cancelled' && Number(props.invoice.balance_due) > 0.01,
 );
+
+/* ---------- PDF preview ---------- */
+
+const showPreviewModal = ref(false);
+const previewStamp = ref(Date.now());
+
+const previewUrl = computed(
+    () => invoiceRoutes.previewPdf(props.invoice.uuid).url + `?t=${previewStamp.value}`,
+);
+
+function openPreview() {
+    previewStamp.value = Date.now();
+    showPreviewModal.value = true;
+}
+
+function refreshPreview() {
+    previewStamp.value = Date.now();
+}
+
+function downloadPdf() {
+    window.open(invoiceRoutes.downloadPdf(props.invoice.uuid).url, '_blank');
+}
+
+// Auto-refresh preview whenever invoice totals/items/payments change
+watch(
+    () => [
+        props.invoice.items.length,
+        props.invoice.payments.length,
+        props.invoice.total,
+        props.invoice.amount_paid,
+        props.invoice.balance_due,
+    ],
+    () => {
+        if (showPreviewModal.value) {
+            previewStamp.value = Date.now();
+        }
+    },
+);
 </script>
 
 <template>
@@ -281,6 +319,12 @@ const canRecordPayment = computed(() =>
                 </div>
 
                 <div class="flex flex-wrap gap-2">
+                    <button
+                        @click="openPreview"
+                        class="px-4 py-2 border rounded hover:bg-gray-50 flex items-center gap-1"
+                    >
+                        <Eye class="w-4 h-4" /> Preview
+                    </button>
                     <a
                         :href="invoiceRoutes.downloadPdf(invoice.uuid).url"
                         target="_blank"
@@ -670,6 +714,46 @@ const canRecordPayment = computed(() =>
                         Record payment
                     </button>
                 </div>
+            </div>
+        </div>
+
+        <!-- Preview modal -->
+        <div
+            v-if="showPreviewModal"
+            class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            @click.self="showPreviewModal = false"
+        >
+            <div class="bg-white dark:bg-gray-800 rounded shadow-lg w-full max-w-4xl h-[90vh] flex flex-col">
+                <div class="flex items-center justify-between px-4 py-3 border-b">
+                    <h2 class="font-semibold">Preview — {{ invoice.reference }}</h2>
+                    <div class="flex items-center gap-2">
+                        <button
+                            @click="refreshPreview"
+                            class="px-3 py-1.5 border rounded text-sm hover:bg-gray-50 flex items-center gap-1"
+                        >
+                            <RotateCcw class="w-3.5 h-3.5" /> Refresh
+                        </button>
+                        <button
+                            @click="downloadPdf"
+                            class="px-3 py-1.5 border rounded text-sm hover:bg-gray-50 flex items-center gap-1"
+                        >
+                            <Download class="w-3.5 h-3.5" /> Download
+                        </button>
+                        <button
+                            @click="showPreviewModal = false"
+                            class="p-1.5 hover:bg-gray-100 rounded"
+                            aria-label="Close"
+                        >
+                            <X class="w-4 h-4" />
+                        </button>
+                    </div>
+                </div>
+                <iframe
+                    :key="previewStamp"
+                    :src="previewUrl"
+                    class="flex-1 w-full rounded-b"
+                    title="Invoice PDF preview"
+                />
             </div>
         </div>
     </div>

@@ -1,38 +1,25 @@
-<table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+<table style="width: 100%; margin-bottom: 26px;">
     <tr>
-        <td style="width: 60%; vertical-align: top;">
-            <div style="font-size: 24px; font-weight: 700; color: #1e3a8a; margin-bottom: 4px;">
-                {{ $company['name'] }}
-            </div>
-            @if (!empty($company['tagline']))
-                <div style="font-size: 11px; color: #64748b; margin-bottom: 8px;">
-                    {{ $company['tagline'] }}
-                </div>
-            @endif
-            <div style="font-size: 11px; color: #334155; line-height: 1.6;">
-                @if (!empty($company['address']))
-                    {!! nl2br(e($company['address'])) !!}<br>
-                @endif
-                @if (!empty($company['phone']))
-                    {{ $company['phone'] }}<br>
-                @endif
-                @if (!empty($company['email']))
-                    {{ $company['email'] }}<br>
-                @endif
-                @if (!empty($company['website']))
-                    {{ $company['website'] }}
-                @endif
-            </div>
-        </td>
-        <td style="width: 40%; vertical-align: top; text-align: right;">
-            <div style="font-size: 28px; font-weight: 700; color: #0f172a; letter-spacing: 2px;">
+        <td style="vertical-align: top; width: 60%;">
+            <div style="font-size: 28px; font-weight: 800; color: #3A8701; letter-spacing: 2px; line-height: 1;">
                 {{ $documentTitle }}
             </div>
-            <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+            <div style="font-weight: 600; color: #211F20; margin-top: 6px;">
                 {{ $documentReference }}
+            </div>
+        </td>
+
+        <td style="vertical-align: top; width: 40%;">
+            <div style="font-size: 18px; font-weight: 800; color: #211F20; letter-spacing: 0.2px;">
+                {{ $company['name'] }}
+            </div>
+            <div class="font-size: 14px" style="margin-top: 4px;">
+                @if (!empty($company['website'])){{ $company['website'] }}<br>@endif
+                @if (!empty($company['email'])){{ $company['email'] }}<br>@endif
+                @if (!empty($company['phone'])){{ $company['phone'] }}<br>@endif
+                @if (!empty($company['address'])){{ $company['address'] }}@endif
             </div>
         </td>
     </tr>
 </table>
-
-<hr style="border: none; border-top: 2px solid #1e3a8a; margin-bottom: 30px;">
+<div style="border-bottom: 1px solid #ededed; margin-bottom: 22px;"></div>

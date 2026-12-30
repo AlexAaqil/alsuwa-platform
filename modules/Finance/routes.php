@@ -32,6 +32,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
                             Route::post('/send', [InvoiceController::class, 'sendToClient'])->name('send');
                             Route::get('/pdf', [InvoiceController::class, 'downloadPdf'])->name('download-pdf');
+                            Route::get('/preview-pdf', [InvoiceController::class, 'previewPdf'])->name('preview-pdf');
 
                             Route::prefix('items')
                                 ->name('items.')

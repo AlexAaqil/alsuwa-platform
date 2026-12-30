@@ -212,6 +212,18 @@ class InvoiceController extends Controller
         return $pdf->download("{$invoice->reference}.pdf");
     }
 
+    public function previewPdf(Invoice $invoice): \Symfony\Component\HttpFoundation\Response
+    {
+        $pdf = app(\Modules\Sale\Services\DocumentPdfService::class)->invoice($invoice);
+
+        return response($pdf->output(), 200, [
+            'Content-Type'        => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="'.$invoice->reference.'.pdf"',
+            'Cache-Control'       => 'no-store, no-cache, must-revalidate, max-age=0',
+            'Pragma'              => 'no-cache',
+        ]);
+    }
+
     /**
      * Generate an invoice from a delivered/in-progress order.
      */
